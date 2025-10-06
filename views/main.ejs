@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>BLOG POST</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">HOME</a>
+                <a href="#about" class="nav-link">DESCRIPTION</a>
+                <span class="user-greeting">Welcome, <%= user ? user.displayName : 'User' %>!</span>
+                <form action="/logout" method="POST" style="display: inline;">
+                    <button type="submit" class="btn-logout">Logout</button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Your Image or a Video background!</h1>
+                <p>Blog description here</p>
+                <div class="hero-buttons">
+                    <button id="visit-blog-btn" class="btn-primary">Visit Blog</button>
+                    <button id="create-blog-btn" class="btn-secondary">Create Blog</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Blog Post Section -->
+        <section id="create-blog-section" class="create-blog-section" style="display: none;">
+            <div class="container">
+                <h2>Create Your Blog Post</h2>
+                <form id="create-blog-form" enctype="multipart/form-data" class="create-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="blog-title">Blog Title:</label>
+                            <input type="text" id="blog-title" name="title" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="blog-content">Blog Content:</label>
+                            <textarea id="blog-content" name="content" rows="8" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="blog-tags">Tags:</label>
+                            <input type="text" id="blog-tags" name="tags" placeholder="Enter tags separated by commas">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="blog-media">Upload Image/Video:</label>
+                            <input type="file" id="blog-media" name="media" accept="image/*,video/*">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <p>All images or videos for your blog here!!</p>
+                        <button type="submit" class="btn-create">Create Post</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Blog Posts Section -->
+        <section class="blog-posts-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>BLOG POST</h2>
+                    <div class="view-controls">
+                        <span>All posts</span>
+                        <button id="next-posts-btn" class="btn-next">→</button>
+                    </div>
+                </div>
+                
+                <div id="blogs-container" class="blogs-grid">
+                    <!-- Blog posts will be loaded here -->
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button id="prev-page" class="btn-secondary">Previous</button>
+                    <span id="page-info">Page 1</span>
+                    <button id="next-page" class="btn-secondary">Next</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

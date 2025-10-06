@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - <%= statusCode %></title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-content">
+            <h1><%= statusCode %></h1>
+            <h2>Something went wrong</h2>
+            <p><%= message %></p>
+            <a href="/" class="btn-primary">Go Home</a>
+            <% if (isAuthenticated) { %>
+                <a href="/logout" class="btn-secondary">Logout</a>
+            <% } else { %>
+                <a href="/login" class="btn-secondary">Login</a>
+            <% } %>
+        </div>
+    </div>
+
+    <style>
+        .error-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .error-content {
+            text-align: center;
+            color: white;
+            max-width: 500px;
+            padding: 2rem;
+        }
+        
+        .error-content h1 {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .error-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .error-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .error-content .btn-primary,
+        .error-content .btn-secondary {
+            margin: 0.5rem;
+        }
+    </style>
+</body>
+</html>
